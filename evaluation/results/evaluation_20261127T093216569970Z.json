@@ -1,0 +1,280 @@
+{
+  "status": "completed",
+  "repository": "microsoft/vscode",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-11-27T09:32:16.569970+00:00",
+  "completed_at": "2026-11-27T09:36:18.726694+00:00",
+  "snapshot_consistent": true,
+  "total_questions": 10,
+  "passed_questions": 10,
+  "failed_questions": 0,
+  "accuracy_pct": 100.0,
+  "semantic_pass_threshold": 8.0,
+  "total_agent_tokens": 44998,
+  "token_measurement_count": 10,
+  "average_agent_latency_seconds": 20.861,
+  "elapsed_seconds": 242.176,
+  "results": [
+    {
+      "id": "Q01",
+      "question": "How many total issues are in the ingested dataset?",
+      "metric": "total_issues",
+      "unit": "issues",
+      "expected_answer": 743,
+      "actual_answer": "The ingested dataset contains **743 total issues**.\n\n*Data source: `clean.issue_kpi_summary`*",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT total_issues FROM clean.issue_kpi_summary;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.149
+        }
+      ],
+      "input_tokens": 4485,
+      "output_tokens": 130,
+      "total_tokens": 4615,
+      "elapsed_seconds": 2.101,
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "question": "How many open issues are there?",
+      "metric": "open_issues",
+      "unit": "issues",
+      "expected_answer": 526,
+      "actual_answer": "**Open issues:** 526 (open_issues from `clean.issue_kpi_summary`)",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 10.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT open_issues FROM clean.issue_kpi_summary;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.098
+        }
+      ],
+      "input_tokens": 4201,
+      "output_tokens": 107,
+      "total_tokens": 4308,
+      "elapsed_seconds": 14.253,
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "question": "How many closed issues are there?",
+      "metric": "closed_issues",
+      "unit": "issues",
+      "expected_answer": 217,
+      "actual_answer": "**Closed issues:** 217  \n\n*Source: `clean.issue_kpi_summary`*",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT closed_issues FROM clean.issue_kpi_summary;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.087
+        }
+      ],
+      "input_tokens": 4339,
+      "output_tokens": 126,
+      "total_tokens": 4465,
+      "elapsed_seconds": 23.705,
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "question": "What is the closure rate as a percentage? Round to two decimal places.",
+      "metric": "closure_rate_pct",
+      "unit": "percent",
+      "expected_answer": "29.21",
+      "actual_answer": "The closure rate is **29.21 %**.",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 8.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT closure_rate_pct FROM clean.issue_kpi_summary;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.141
+        }
+      ],
+      "input_tokens": 4362,
+      "output_tokens": 125,
+      "total_tokens": 4487,
+      "elapsed_seconds": 24.452,
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "question": "How many issues were created yesterday in UTC?",
+      "metric": "created_issues",
+      "unit": "issues",
+      "expected_answer": 53,
+      "actual_answer": "**Issues created yesterday (UTC):** 53 created_issues (from `clean.daily_issue_kpis`).",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT created_issues FROM clean.daily_issue_kpis WHERE activity_date = CURRENT_DATE - 1;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.071
+        }
+      ],
+      "input_tokens": 4316,
+      "output_tokens": 110,
+      "total_tokens": 4426,
+      "elapsed_seconds": 24.717,
+      "error": null
+    },
+    {
+      "id": "Q06",
+      "question": "How many issues were closed yesterday in UTC?",
+      "metric": "closed_issues",
+      "unit": "issues",
+      "expected_answer": 44,
+      "actual_answer": "**Closed issues yesterday (UTC):** 44  \n\n*Source: `clean.daily_issue_kpis`*",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT closed_issues FROM clean.daily_issue_kpis WHERE activity_date = CURRENT_DATE - 1;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.072
+        }
+      ],
+      "input_tokens": 4284,
+      "output_tokens": 124,
+      "total_tokens": 4408,
+      "elapsed_seconds": 35.802,
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "question": "How many issues have their latest update timestamp on yesterday's UTC date?",
+      "metric": "updated_issues",
+      "unit": "issues",
+      "expected_answer": 159,
+      "actual_answer": "**Updated issues on yesterday (UTC):** 159  \n\n*Source: `clean.daily_issue_kpis`*",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT updated_issues FROM clean.daily_issue_kpis WHERE activity_date = CURRENT_DATE - INTERVAL '1 day';",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.078
+        }
+      ],
+      "input_tokens": 4395,
+      "output_tokens": 182,
+      "total_tokens": 4577,
+      "elapsed_seconds": 15.746,
+      "error": null
+    },
+    {
+      "id": "Q08",
+      "question": "What was yesterday's median resolution time in days? Round to two decimal places.",
+      "metric": "median_days_to_close",
+      "unit": "days",
+      "expected_answer": "58.40",
+      "actual_answer": "Yesterday’s median resolution time was **58.40 days** (rounded to two decimal places), retrieved from the **clean.daily_issue_kpis** view.",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT median_days_to_close FROM clean.daily_issue_kpis WHERE activity_date = CURRENT_DATE - 1;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.105
+        }
+      ],
+      "input_tokens": 4492,
+      "output_tokens": 177,
+      "total_tokens": 4669,
+      "elapsed_seconds": 24.301,
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "question": "What was yesterday's net issue change in UTC?",
+      "metric": "net_issue_change",
+      "unit": "issues",
+      "expected_answer": 9,
+      "actual_answer": "Yesterday’s net issue change (created – closed) was **9** (positive, indicating more issues were created than closed).  \n\n*Data source: `clean.daily_issue_kpis`*",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 9.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT net_issue_change FROM clean.daily_issue_kpis WHERE activity_date = CURRENT_DATE - 1;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.073
+        }
+      ],
+      "input_tokens": 4348,
+      "output_tokens": 199,
+      "total_tokens": 4547,
+      "elapsed_seconds": 24.773,
+      "error": null
+    },
+    {
+      "id": "Q10",
+      "question": "How many issues were closed last week, meaning the previous completed Monday-to-Sunday UTC week?",
+      "metric": "last_week_closed_issues",
+      "unit": "issues",
+      "expected_answer": 1,
+      "actual_answer": "The number of issues closed during the most recent completed Monday‑to‑Sunday UTC week is **1** (source: `clean.issue_kpi_summary`).",
+      "numeric_pass": true,
+      "grounding_pass": true,
+      "semantic_score": 10.0,
+      "semantic_pass": true,
+      "passed": true,
+      "sql_calls": [
+        {
+          "sql": "SELECT last_week_closed_issues FROM clean.issue_kpi_summary;",
+          "status": "success",
+          "row_count": 1,
+          "execution_time_seconds": 0.115
+        }
+      ],
+      "input_tokens": 4349,
+      "output_tokens": 147,
+      "total_tokens": 4496,
+      "elapsed_seconds": 18.762,
+      "error": null
+    }
+  ]
+}

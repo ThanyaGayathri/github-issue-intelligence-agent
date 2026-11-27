@@ -1,0 +1,40 @@
+
+# Data ingestion
+requests
+python-dotenv
+
+# Database
+psycopg[binary]
+sqlalchemy
+
+# Configuration and validation
+pydantic
+pydantic-settings
+
+# Agent framework
+agno
+
+# LLM providers
+google-genai
+groq
+
+# Knowledge base and embeddings
+qdrant-client
+fastembed
+
+# SQL security
+sqlglot
+
+# Backend
+fastapi
+uvicorn[standard]
+
+# Frontend and visualization
+streamlit
+pandas
+plotly
+
+# Testing and evaluation
+pytest
+pytest-cov
+httpx

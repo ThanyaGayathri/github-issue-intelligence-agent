@@ -1,0 +1,43 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.capstone/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime logs
+logs/
+*.log
+
+# Runtime data
+data/landing/
+data/archive/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db

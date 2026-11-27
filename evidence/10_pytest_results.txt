@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/Hi/Documents/learning/Thanya/capstone/.capstone/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/Hi/Documents/learning/Thanya/capstone
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_github_api.py::test_fetch_multiple_pages PASSED               [  3%]
+tests/test_github_api.py::test_retry_on_server_error PASSED              [  6%]
+tests/test_github_api.py::test_retry_on_429 PASSED                       [ 10%]
+tests/test_github_api.py::test_exclude_pull_requests PASSED              [ 13%]
+tests/test_github_api.py::test_empty_response PASSED                     [ 17%]
+tests/test_github_api.py::test_request_parameters PASSED                 [ 20%]
+tests/test_github_api.py::test_authentication_headers PASSED             [ 24%]
+tests/test_github_api.py::test_unauthenticated_request PASSED            [ 27%]
+tests/test_github_api.py::test_retry_on_connection_error PASSED          [ 31%]
+tests/test_github_api.py::test_retry_on_timeout PASSED                   [ 34%]
+tests/test_github_api.py::test_retry_exhaustion PASSED                   [ 37%]
+tests/test_github_api.py::test_long_rate_limit_wait PASSED               [ 41%]
+tests/test_sql_guard.py::test_valid_queries[\n        SELECT open_issues\n        FROM clean.issue_kpi_summary\n        ] PASSED [ 44%]
+tests/test_sql_guard.py::test_valid_queries[query1] PASSED               [ 48%]
+tests/test_sql_guard.py::test_valid_queries[\n        SELECT *\n        FROM clean.weekly_issue_kpis\n        ORDER BY week_start\n        ] PASSED [ 51%]
+tests/test_sql_guard.py::test_valid_queries[\n        SELECT COUNT(*)\n        FROM clean.issue\n        WHERE state = 'open'\n        ] PASSED [ 55%]
+tests/test_sql_guard.py::test_valid_queries[query4] PASSED               [ 58%]
+tests/test_sql_guard.py::test_forbidden_queries[DELETE FROM clean.issue] PASSED [ 62%]
+tests/test_sql_guard.py::test_forbidden_queries[DROP TABLE raw.github_issue] PASSED [ 65%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        UPDATE clean.issue\n        SET state = 'closed'\n        ] PASSED [ 68%]
+tests/test_sql_guard.py::test_forbidden_queries[SELECT * FROM raw.github_issue] PASSED [ 72%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT *\n        FROM control.ingestion_watermark\n        ] PASSED [ 75%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT * FROM clean.issue;\n        DELETE FROM raw.github_issue;\n        ] PASSED [ 79%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT pg_sleep(30)\n        FROM clean.issue\n        ] PASSED [ 82%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT pg_read_file('/etc/passwd')\n        FROM clean.issue\n        ] PASSED [ 86%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT *\n        INTO new_table\n        FROM clean.issue\n        ] PASSED [ 89%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT *\n        FROM clean.issue\n        FOR UPDATE\n        ] PASSED [ 93%]
+tests/test_sql_guard.py::test_forbidden_queries[\n        SELECT *\n        FROM information_schema.tables\n        ] PASSED [ 96%]
+tests/test_sql_guard.py::test_forbidden_queries[SELECT 1] PASSED         [100%]
+
+============================== 29 passed in 1.44s ==============================

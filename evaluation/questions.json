@@ -1,0 +1,73 @@
+
+[
+    {
+        "id": "Q01",
+        "question": "How many total issues are in the ingested dataset?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue",
+        "metric": "total_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q02",
+        "question": "How many open issues are there?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE state = 'open'",
+        "metric": "open_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q03",
+        "question": "How many closed issues are there?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE state = 'closed'",
+        "metric": "closed_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q04",
+        "question": "What is the closure rate as a percentage? Round to two decimal places.",
+        "expected_sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE state = 'closed') / NULLIF(COUNT(*), 0), 2) AS expected FROM clean.issue",
+        "metric": "closure_rate_pct",
+        "unit": "percent"
+    },
+    {
+        "id": "Q05",
+        "question": "How many issues were created yesterday in UTC?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE (created_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1",
+        "metric": "created_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q06",
+        "question": "How many issues were closed yesterday in UTC?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE state = 'closed' AND (closed_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1 AND closed_at >= created_at",
+        "metric": "closed_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q07",
+        "question": "How many issues have their latest update timestamp on yesterday's UTC date?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE (updated_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1",
+        "metric": "updated_issues",
+        "unit": "issues"
+    },
+    {
+        "id": "Q08",
+        "question": "What was yesterday's median resolution time in days? Round to two decimal places.",
+        "expected_sql": "SELECT ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (closed_at - created_at)) / 86400.0))::numeric, 2) AS expected FROM clean.issue WHERE state = 'closed' AND (closed_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1 AND closed_at >= created_at",
+        "metric": "median_days_to_close",
+        "unit": "days"
+    },
+    {
+        "id": "Q09",
+        "question": "What was yesterday's net issue change in UTC?",
+        "expected_sql": "SELECT COUNT(*) FILTER (WHERE (created_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1) - COUNT(*) FILTER (WHERE state = 'closed' AND (closed_at AT TIME ZONE 'UTC')::date = CURRENT_DATE - 1 AND closed_at >= created_at) AS expected FROM clean.issue",
+        "metric": "net_issue_change",
+        "unit": "issues"
+    },
+    {
+        "id": "Q10",
+        "question": "How many issues were closed last week, meaning the previous completed Monday-to-Sunday UTC week?",
+        "expected_sql": "SELECT COUNT(*) AS expected FROM clean.issue WHERE state = 'closed' AND closed_at >= created_at AND (closed_at AT TIME ZONE 'UTC') >= DATE_TRUNC('week', NOW() AT TIME ZONE 'UTC') - INTERVAL '1 week' AND (closed_at AT TIME ZONE 'UTC') < DATE_TRUNC('week', NOW() AT TIME ZONE 'UTC')",
+        "metric": "last_week_closed_issues",
+        "unit": "issues"
+    }
+]
