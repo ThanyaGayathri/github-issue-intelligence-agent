@@ -5,7 +5,7 @@ from pathlib import Path
 from config.settings import settings
 from database.connection import get_connection
 from ingestion.github_api import fetch_all_issues
-from ingestion.landing_writer import write_landing_file
+from ingestion.landing import write_landing_file
 from ingestion.watermark import (
     get_watermark,
     update_watermark,
