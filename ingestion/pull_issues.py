@@ -11,6 +11,8 @@ from ingestion.watermark import (
     update_watermark,
 )
 
+IST = timezone(timedelta(hours=5, minutes=30))
+
 
 def main() -> Path:
 
@@ -39,23 +41,49 @@ def main() -> Path:
             )
 
         try:
-            # Capture boundary before calling GitHub.
+            # Capture the ingestion boundary.
             pull_started_at = datetime.now(timezone.utc)
+
+            # Calculate today's midnight in IST.
+            today_start = (
+                pull_started_at.astimezone(IST)
+                .replace(
+                    hour=0,
+                    minute=0,
+                    second=0,
+                    microsecond=0,
+                )
+                .astimezone(timezone.utc)
+            )
 
             watermark = get_watermark()
 
-            effective_watermark = (
-                watermark - timedelta(seconds=1)
+            # Restrict ingestion to today's data.
+            if watermark is None:
+                effective_watermark = today_start
+            else:
+                effective_watermark = max(
+                    watermark - timedelta(seconds=1),
+                    today_start,
+                )
+
+            since = effective_watermark.strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
             )
 
-            since = effective_watermark.astimezone(
-                timezone.utc
-            ).strftime("%Y-%m-%dT%H:%M:%SZ")
-
             print("Repository:", settings.source_name)
+            print("Ingestion mode: TODAY_INCREMENTAL")
             print("Previous watermark:", watermark)
+            print("Today's start (UTC):", today_start)
             print("Effective since:", since)
             print("Pull started at:", pull_started_at)
+
+            print(
+                "Retrieval window (IST):",
+                effective_watermark.astimezone(IST),
+                "to",
+                pull_started_at.astimezone(IST),
+            )
 
             # Step 1: Retrieve data.
             issues = fetch_all_issues(since=since)
